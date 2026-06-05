@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>EyeMap</title>
+  <meta name="description" content="Self-mapping aid for your visual field — record flashes, distortion and blind spots to print for your eye doctor." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ============================ SETUP VIEW ============================ -->
+<section id="setup" class="view">
+  <div class="setup-card">
+    <div class="topbar">
+      <h1 id="brand">EyeMap</h1>
+      <div class="topbar-right">
+        <label class="lang"><span data-i18n="lang.label"></span>
+          <select id="lang" class="js-lang">
+            <option value="en">English</option>
+            <option value="pl">Polski</option>
+          </select>
+        </label>
+        <button id="helpBtn" type="button" data-i18n="nav.help"></button>
+      </div>
+    </div>
+    <p class="sub" data-i18n="app.tagline"></p>
+
+    <!-- Step 1: calibration (card or ruler) -->
+    <fieldset>
+      <legend data-i18n="cal.legend"></legend>
+      <div class="row">
+        <label><span data-i18n="cal.method"></span>
+          <select id="calMethod">
+            <option value="ruler" data-i18n="cal.ruler"></option>
+            <option value="card" data-i18n="cal.card"></option>
+          </select>
+        </label>
+        <span class="readout" id="calResult"></span>
+      </div>
+
+      <div id="calRuler">
+        <p class="hint" data-i18n="cal.rulerHint"></p>
+        <div id="calBar" class="cal-bar"></div>
+        <div class="row">
+          <label><span data-i18n="cal.barMeasures"></span>
+            <input id="calMm" type="number" step="0.1" min="1" placeholder="mm" />
+            <span data-i18n="cal.unitMm"></span>
+          </label>
+          <button id="calApply" type="button" data-i18n="cal.apply"></button>
+        </div>
+      </div>
+
+      <div id="calCard" hidden>
+        <p class="hint" data-i18n="cal.cardHint"></p>
+        <div id="cardBox" class="card-box"></div>
+        <div class="row">
+          <label class="grow"><span data-i18n="cal.cardWidth"></span>
+            <input id="cardWidth" type="range" min="150" max="780" step="1" value="320" />
+          </label>
+        </div>
+      </div>
+
+      <p class="hint small" data-i18n="cal.note"></p>
+    </fieldset>
+
+    <!-- Step 2: viewing distance -->
+    <fieldset>
+      <legend data-i18n="dist.legend"></legend>
+      <div class="row">
+        <label><span data-i18n="dist.label"></span>
+          <input id="distMm" type="number" step="10" min="100" value="500" /> mm
+        </label>
+        <button class="preset" data-d="500" type="button" data-i18n="dist.p1"></button>
+        <button class="preset" data-d="700" type="button" data-i18n="dist.p2"></button>
+        <button class="preset" data-d="1000" type="button" data-i18n="dist.p3"></button>
+      </div>
+      <p class="hint" id="distInfo"></p>
+    </fieldset>
+
+    <!-- Step 3: this session -->
+    <fieldset>
+      <legend data-i18n="sess.legend"></legend>
+      <div class="row">
+        <label><span data-i18n="sess.eye"></span>
+          <select id="eye">
+            <option value="right" data-i18n="eye.right"></option>
+            <option value="left" data-i18n="eye.left"></option>
+          </select>
+        </label>
+        <label><span data-i18n="sess.date"></span> <input id="date" type="date" /></label>
+        <label><span data-i18n="sess.name"></span> <input id="patient" type="text" /></label>
+        <label><span data-i18n="sess.monitor"></span> <input id="monitor" type="text" /></label>
+      </div>
+      <div class="row">
+        <label class="grow"><span data-i18n="sess.correction"></span>
+          <input id="correction" type="text" />
+        </label>
+        <label><span data-i18n="sess.lighting"></span>
+          <select id="lighting">
+            <option value="normal" data-i18n="light.normal"></option>
+            <option value="dim" data-i18n="light.dim"></option>
+            <option value="bright" data-i18n="light.bright"></option>
+            <option value="dark" data-i18n="light.dark"></option>
+          </select>
+        </label>
+      </div>
+      <p class="hint" data-i18n="sess.coverHint"></p>
+    </fieldset>
+
+    <div class="row actions">
+      <button id="startBtn" class="primary" type="button" data-i18n="act.start"></button>
+      <button id="loadBtn" type="button" data-i18n="act.load"></button>
+      <button id="importBtn" type="button" data-i18n="act.import"></button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden />
+    </div>
+
+    <div id="sessionList" class="session-list" hidden></div>
+  </div>
+</section>
+
+<!-- ============================ MAP VIEW ============================ -->
+<section id="map" class="view" hidden>
+  <header id="toolbar">
+    <span class="eye-badge" id="eyeBadge">—</span>
+
+    <div class="group">
+      <label data-i18n="tb.bg"></label>
+      <select id="mode">
+        <option value="white" data-i18n="mode.white"></option>
+        <option value="grid" data-i18n="mode.grid"></option>
+        <option value="text" data-i18n="mode.text"></option>
+      </select>
+    </div>
+
+    <div class="group">
+      <label data-i18n="tb.tool"></label>
+      <select id="tool">
+        <option value="brush" data-i18n="tool.brush"></option>
+        <option value="region" data-i18n="tool.region"></option>
+        <option value="erase" data-i18n="tool.erase"></option>
+        <option value="note" data-i18n="tool.note"></option>
+      </select>
+    </div>
+
+    <div class="group">
+      <label data-i18n="tb.symptom"></label>
+      <select id="symptom"></select>
+    </div>
+
+    <div class="group">
+      <label><span data-i18n="tb.intensity"></span> <output id="intOut">0.6</output></label>
+      <input id="intensity" type="range" min="0.15" max="1" step="0.05" value="0.6" />
+    </div>
+
+    <div class="group">
+      <label><span data-i18n="tb.brush"></span> <output id="sizeOut">14</output>px</label>
+      <input id="brushSize" type="range" min="3" max="80" step="1" value="14" />
+    </div>
+
+    <div class="group" id="acuityGroup" hidden>
+      <label data-i18n="tb.acuity"></label>
+      <select id="acuity"></select>
+    </div>
+
+    <div class="group">
+      <label data-i18n="tb.fixate"></label>
+      <select id="fixation"></select>
+    </div>
+
+    <div class="group">
+      <label data-i18n="tb.bright"></label>
+      <input id="bgBright" type="range" min="60" max="255" step="1" value="255" />
+    </div>
+
+    <div class="group toggles">
+      <label><input type="checkbox" id="tgRings" checked /> <span data-i18n="tg.rings"></span></label>
+      <label><input type="checkbox" id="tgClock" checked /> <span data-i18n="tg.clock"></span></label>
+      <label><input type="checkbox" id="tgMac" checked /> <span data-i18n="tg.macula"></span></label>
+      <label><input type="checkbox" id="tgBlind" checked /> <span data-i18n="tg.blind"></span></label>
+    </div>
+
+    <div class="group push">
+      <button id="undoBtn" type="button" data-i18n="act.undo"></button>
+      <button id="clearBtn" type="button" data-i18n="act.clear"></button>
+      <button id="saveBtn" type="button" data-i18n="act.save"></button>
+      <button id="exportBtn" type="button" data-i18n="act.export"></button>
+      <button id="guidedBtn" type="button" data-i18n="act.guided"></button>
+      <button id="blackBtn" type="button" data-i18n="act.dark"></button>
+      <button id="printBtn" type="button" data-i18n="act.print"></button>
+      <button id="fullBtn" type="button" data-i18n="act.fullscreen"></button>
+      <button id="hideUiBtn" type="button" data-i18n="act.hideUI"></button>
+      <button id="helpBtn2" type="button" data-i18n="nav.help"></button>
+      <button id="backBtn" type="button" data-i18n="act.setup"></button>
+    </div>
+  </header>
+
+  <div id="legend"></div>
+  <div id="status"></div>
+
+  <main id="stage">
+    <canvas id="bgCanvas"></canvas>
+    <canvas id="drawCanvas"></canvas>
+    <canvas id="overlayCanvas"></canvas>
+  </main>
+</section>
+
+<!-- Print report opens in a separate window (see buildReport in app.js). -->
+
+<div id="blackout" hidden><div id="blackoutHint"></div></div>
+
+<!-- ============================ MODALS ============================ -->
+<div id="discModal" class="modal" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <h2 data-i18n="disc.title"></h2>
+      <label class="lang"><span data-i18n="lang.label"></span>
+        <select id="langDisc" class="js-lang">
+          <option value="en">English</option>
+          <option value="pl">Polski</option>
+        </select>
+      </label>
+    </div>
+    <div class="modal-body" data-i18n-html="disc.body"></div>
+    <div class="row end">
+      <button id="discAccept" class="primary" type="button" data-i18n="disc.accept"></button>
+    </div>
+  </div>
+</div>
+
+<div id="instrModal" class="modal" hidden>
+  <div class="modal-box">
+    <h2 data-i18n="instr.title"></h2>
+    <div class="modal-body" data-i18n-html="instr.body"></div>
+    <div class="row end">
+      <button id="instrClose" class="primary" type="button" data-i18n="btn.close"></button>
+    </div>
+  </div>
+</div>
+
+<div id="noteModal" class="modal" hidden>
+  <div class="modal-box">
+    <p data-i18n="note.prompt"></p>
+    <textarea id="noteText" rows="3"></textarea>
+    <div class="row end">
+      <button id="noteOk" class="primary" type="button" data-i18n="btn.add"></button>
+      <button id="noteCancel" type="button" data-i18n="btn.cancel"></button>
+    </div>
+  </div>
+</div>
+
+<script src="i18n.js"></script>
+<script src="geometry.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EyeMap — Instrukcja obsługi</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; background: #fafafa; color: #1b1f24;
+         font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 28px 20px 64px; background: #fff;
+         box-shadow: 0 0 0 1px #eee; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  h2 { font-size: 23px; margin: 34px 0 10px; padding-top: 8px; border-top: 1px solid #eee; }
+  h3 { font-size: 19px; margin: 22px 0 8px; }
+  a { color: #1d6fd6; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code { background: #f0f2f4; padding: 1px 5px; border-radius: 4px; font-size: 0.92em; }
+  blockquote { margin: 12px 0; padding: 10px 14px; border-left: 4px solid #f0a020;
+               background: #fff8ec; border-radius: 0 6px 6px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.95em; }
+  th, td { border: 1px solid #dadce0; padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: #f4f6f8; }
+  ul, ol { padding-left: 24px; }
+  li { margin: 4px 0; }
+  hr { border: none; border-top: 1px solid #e6e6e6; margin: 26px 0; }
+  @media (max-width: 600px) { main { padding: 18px 14px 48px; } }
+</style>
+</head>
+<body>
+<main>
+<h1 id="eyemap--instrukcja-obsugi-polski">EyeMap — Instrukcja obsługi (Polski)</h1>
+<p><em>Pomoc do samodzielnego mapowania pola widzenia. Najpierw przeczytaj <a href="#sec0">zastrzeżenie</a>.</em></p>
+<blockquote>🇬🇧 English version: <a href="MANUAL.en.html" target="_blank" rel="noopener">MANUAL.en.md</a></blockquote>
+<hr>
+<h2 id="spis-treci">Spis treści</h2>
+<ul><li><a href="#sec0">0. Przeczytaj najpierw (zastrzeżenie)</a></li><li><a href="#sec1">1. Czym EyeMap jest — a czym nie jest</a></li><li><a href="#sec2">2. Szybki start</a></li><li><a href="#sec3">3. Ekran ustawień</a></li><li><a href="#sec4">4. Ekran mapowania</a></li><li><a href="#sec5">5. Układ współrzędnych (jak opisywane są lokalizacje)</a></li><li><a href="#sec6">6. Trzy testy tła — co każdy sprawdza, a czego NIE</a></li><li><a href="#sec7">7. Test prowadzony (migotanie)</a></li><li><a href="#sec8">8. Odpoczynek w ciemności</a></li><li><a href="#sec9">9. Odczyt i interpretacja mapy</a></li><li><a href="#sec10">10. Drukowanie i pokazanie lekarzowi</a></li><li><a href="#sec11">11. Zapis, eksport, prywatność</a></li><li><a href="#sec12">12. Dokładność i ograniczenia</a></li><li><a href="#sec13">13. Skróty klawiszowe</a></li><li><a href="#sec14">14. Rozwiązywanie problemów</a></li><li><a href="#sec15">15. Słowniczek</a></li></ul>
+<hr>
+<h2 id="0-przeczytaj-najpierw-zastrzeenie">0. Przeczytaj najpierw (zastrzeżenie) <a id="sec0"></a></h2>
+<p><strong>EyeMap nie jest wyrobem medycznym i niczego nie diagnozuje.</strong> Zapisuje <em>Twoje subiektywne wrażenia</em> dotyczące tego, jak widzisz, aby ułatwić ich opisanie lekarzowi okuliście.</p>
+<ul><li>Wyniki zależą od kalibracji, fiksacji, uwagi i postrzegania — mogą być niedokładne lub niepełne.</li><li><strong>Nie zastępuje</strong> badania okulistycznego, perymetrii, OCT, ERG, obrazowania dna oka ani porady specjalisty.</li><li>Funkcja rozmiaru tekstu / ostrości <strong>nie jest walidowanym badaniem ostrości wzroku</strong> (zob. <a href="#sec63">§6.3</a>).</li><li>Zawsze konsultuj swój wzrok z wykwalifikowanym okulistą. Jeśli zauważysz <strong>nagłe</strong> nowe błyski, „kurtynę”/cień, szybko powiększający się ubytek lub nagłą utratę widzenia — <strong>niezwłocznie zgłoś się po pomoc medyczną</strong>: mogą to być objawy odwarstwienia siatkówki lub innego stanu nagłego.</li><li>Oprogramowanie udostępniane „tak jak jest”, bez gwarancji.</li><li><strong>Żadne dane nie są zbierane.</strong> Aplikacja, jej autor ani serwer <strong>nie</strong> gromadzą, nie przesyłają ani nie przechowują żadnych informacji o Tobie — brak analityki, śledzenia, plików cookie i kont. Nic, co wpiszesz lub narysujesz, nie opuszcza Twojego urządzenia (zob. <a href="#sec11">§11</a>).</li></ul>
+<blockquote><strong>W razie jakichkolwiek problemów lub wątpliwości dotyczących wzroku skontaktuj się ze specjalistą (okulistą).</strong></blockquote>
+<p>Zastrzeżenie pojawia się przy każdym uruchomieniu i za każdym razem trzeba je potwierdzić.</p>
+<hr>
+<h2 id="1-czym-eyemap-jest--a-czym-nie-jest">1. Czym EyeMap jest — a czym nie jest <a id="sec1"></a></h2>
+<p>EyeMap pozwala <strong>zmapować, gdzie w polu widzenia każdego oka widzisz nieprawidłowo</strong> — błyski, zniekształcenia, ciemne pierścienie, obszary rozmyte lub niewidoczne — przy wzroku utrzymanym na centralnym krzyżyku. Wszystko zapisywane jest w <strong>stopniach kąta widzenia od punktu fiksacji</strong>, czyli w jednostce używanej przez lekarzy, dzięki czemu wydruk jest dla okulisty zrozumiały i powtarzalny w czasie.</p>
+<p><strong>Nadaje się do:</strong> przygotowania na wizytę; śledzenia, jak zmienia się odczuwany ubytek; przekazania <em>gdzie</em> i <em>jakiego rodzaju</em> zaburzenie widzenia odczuwasz.</p>
+<p><strong>Nie jest:</strong> perymetrem, „urzędowym” zamiennikiem testu Amslera, miernikiem ostrości, diagnozą ani badaniem przesiewowym, które może potwierdzić, że oczy są zdrowe. Prawidłowo wyglądająca mapa EyeMap <strong>nie</strong> oznacza, że z oczami wszystko w porządku.</p>
+<hr>
+<h2 id="2-szybki-start">2. Szybki start <a id="sec2"></a></h2>
+<ol><li><strong>Skalibruj</strong> ekran (zmierz pasek na ekranie linijką — lub przełącz na metodę karty płatniczej/dowodu).</li><li>Wpisz <strong>odległość patrzenia</strong>, wybierz <strong>oko</strong> i <strong>zasłoń drugie oko</strong>.</li><li>Naciśnij <strong>Rozpocznij mapowanie</strong>.</li><li>Patrz cały czas na czerwony <strong>+</strong>. Sprawdź, czy szara kropka plamki ślepej znika.</li><li>Wybierz <strong>tło</strong>, kolor <strong>objawu</strong> i <strong>intensywność</strong> i maluj tam, gdzie widzisz nieprawidłowo — lub użyj <strong>Testu prowadzonego</strong> (klawisz <strong>G</strong>), aby przejść pole „pole po polu”.</li><li><strong>Zapisz</strong> lub <strong>Eksportuj</strong>, a następnie <strong>Drukuj raport</strong>. Powtórz dla drugiego oka.</li></ol>
+<p>W każdej chwili naciśnij <strong>? Pomoc</strong>, aby zobaczyć skróconą wersję tych kroków.</p>
+<hr>
+<h2 id="3-ekran-ustawie">3. Ekran ustawień <a id="sec3"></a></h2>
+<h3 id="31-jzyk">3.1 Język</h3>
+<p>Selektor w prawym górnym rogu — <strong>English / Polski</strong>. Pojawia się też w oknie zastrzeżenia, więc możesz zmienić język przed przeczytaniem czegokolwiek. Wybór jest zapamiętywany.</p>
+<h3 id="32-kalibracja-krok-1--zrb-to-najpierw-to-podstawa-wszystkiego">3.2 Kalibracja (Krok 1) — <em>zrób to najpierw, to podstawa wszystkiego</em> <a id="sec32"></a></h3>
+<p>EyeMap musi wiedzieć, ile milimetrów ma jeden piksel ekranu — inaczej każdy kąt i rozmiar litery będzie błędny. Wybierz <strong>Metodę</strong> (domyślnie Linijka):</p>
+<ul><li><strong>Linijka (domyślnie):</strong> przyłóż linijkę do ekranu, odczytaj długość czarnego paska, wpisz tę wartość w milimetrach i naciśnij <strong>Zastosuj</strong>.</li><li><strong>Karta płatnicza / dowód:</strong> każda karta ISO ID-1 (karta bankowa, większość dowodów, prawo jazdy) ma dokładnie <strong>85,6 × 53,98 mm</strong>. Przyłóż prawdziwą kartę płasko do ekranu i przesuwaj suwak <strong>Szerokość karty</strong>, aż prostokąt na ekranie dokładnie pokryje się z szerokością karty.</li></ul>
+<p>Odczyt pokazuje wynikowe <strong>mm / piksel</strong> oraz <strong>PPI</strong>. Skalibruj ponownie po zmianie powiększenia przeglądarki lub skalowania ekranu w systemie. <em>Kalibracja koryguje je automatycznie, dopóki potem ich nie zmienisz.</em></p>
+<h3 id="33-odlego-patrzenia-krok-2">3.3 Odległość patrzenia (Krok 2)</h3>
+<p>Wpisz odległość oko–ekran w milimetrach lub użyj presetów <strong>50 / 70 / 100 cm</strong>. Podpowiedź pokazuje, ile pikseli odpowiada 1° na tej odległości, ile pola mieści się na ekranie, i przypomina, że dołek ma ≈5°, a plamka ≈18° średnicy.</p>
+<p><strong>Bliżej</strong> = pole centralne jest powiększone i łatwiejsze do precyzyjnego zaznaczania, ale mieści się mniej peryferii. <strong>Dalej</strong> = mieści się więcej pola, a małe litery renderują się dokładniej (zob. <a href="#sec63">§6.3</a>).</p>
+<h3 id="34-ta-sesja-krok-3">3.4 Ta sesja (Krok 3)</h3>
+<ul><li><strong>Oko</strong> — Prawe (OD) lub Lewe (OS). <strong>Mapuj jedno oko naraz i zasłoń drugie</strong> (opaska lub dłoń, oko pod spodem otwarte).</li><li><strong>Data</strong>, <strong>Imię / ID</strong> — do nagłówka raportu.</li><li><strong>Monitor</strong> — opcjonalny tekst (np. „Dell U2720Q”) do Twoich notatek.</li><li><strong>Stosowana korekcja</strong> — okulary, soczewki, brak. Mapa ma sens tylko razem z tą informacją.</li><li><strong>Oświetlenie</strong> — jasność pomieszczenia; wpływa na postrzeganie, więc je zapisz.</li></ul>
+<h3 id="35-start--zapisane-sesje--import">3.5 Start / Zapisane sesje / Import</h3>
+<ul><li><strong>Rozpocznij mapowanie</strong> otwiera ekran mapowania.</li><li><strong>Zapisane sesje…</strong> wymienia mapy zapisane w tej przeglądarce — <strong>Wczytaj</strong> lub <strong>Usuń</strong> każdą.</li><li><strong>Importuj plik</strong> wczytuje mapę <code>.json</code> wyeksportowaną wcześniej (np. z innego urządzenia).</li></ul>
+<hr>
+<h2 id="4-ekran-mapowania">4. Ekran mapowania <a id="sec4"></a></h2>
+<p>Czerwony <strong>+</strong> znajduje się w punkcie fiksacji. <strong>Patrz na niego przez cały czas</strong> i opisuj to, co zauważasz <em>wokół</em> niego, nie patrząc wprost na te miejsca — spojrzenie przesuwa obraz poza badany obszar.</p>
+<h3 id="41-to-rodzaj-testu">4.1 Tło (rodzaj testu)</h3>
+<p>Trzy tła, opisane szczegółowo w <a href="#sec6">§6</a>:</p>
+<ul><li><strong>Białe</strong> — błyski i ciemne pierścienie/cienie.</li><li><strong>Siatka 1°</strong> — zniekształcenia (idea testu Amslera).</li><li><strong>Gęsty tekst</strong> — rozmycie i obszary nieczytelne (ubytki), w rozmiarze odpowiadającym poziomowi ostrości.</li></ul>
+<h3 id="42-narzdzie">4.2 Narzędzie</h3>
+<ul><li><strong>Pędzel</strong> — maluj swobodnie punkt/obszar.</li><li><strong>Ciemny pierścień / obszar (odręcznie)</strong> — obrysuj nieregularny kształt; sam się zamyka i wypełnia. Najlepsze do obszarów pierścieniowatych lub o dziwnym kształcie.</li><li><strong>Gumka</strong> — usuwa zaznaczenia, po których przeciągniesz (na bieżącej warstwie tła + fiksacji).</li><li><strong>Notatka</strong> — wstaw numerowaną pinezkę i wpisz uwagę; pinezki i ich treści są wymienione w raporcie.</li></ul>
+<h3 id="43-objaw-kod-kolorw">4.3 Objaw (kod kolorów) <a id="sec43"></a></h3>
+<p>Każdy objaw to kolor, dzięki czemu mapa jest czytelna od razu:</p>
+<table><thead><tr><th>Kolor</th><th>Objaw</th><th>Typowe znaczenie</th></tr></thead><tbody><tr><td>Żółty</td><td>Błysk / fotopsja</td><td>Świetlne zjawy, iskry, migotanie światła</td></tr><tr><td>Pomarańczowy</td><td>Migotanie</td><td>Drżący/scyntylujący obszar</td></tr><tr><td>Szary</td><td>Ciemny pierścień / cień</td><td>Przyciemniony lub zacieniony obszar (mroczek względny)</td></tr><tr><td>Czarny</td><td>Ubytek bezwzględny (mroczek)</td><td>W tym miejscu nie widać nic (mroczek bezwzględny)</td></tr><tr><td>Fioletowy</td><td>Zniekształcenie / falowanie</td><td>Proste linie wygięte/faliste (metamorfopsja)</td></tr><tr><td>Niebieski</td><td>Rozmycie / brak ostrości</td><td>Obszar nieostry / nierozdzielczy</td></tr><tr><td>Zielony</td><td>Wyblakłe barwy</td><td>Obniżone/zmienione kolory</td></tr></tbody></table>
+<p>Kliknij kolor na pasku legendy, aby <strong>pokazać/ukryć</strong> dany objaw na ekranie (to filtr widoku, niczego nie usuwa).</p>
+<h3 id="44-intensywno-rozmiar-pdzla">4.4 Intensywność, Rozmiar pędzla</h3>
+<ul><li><strong>Intensywność</strong> = jak silny/nasilony jest objaw, rysowana jako przezroczystość (słabo = łagodny, mocno = nasilony).</li><li><strong>Pędzel</strong> = średnica pędzla w pikselach.</li></ul>
+<h3 id="45-ostro-tekstu-tylko-w-trybie-gsty-tekst">4.5 Ostrość tekstu (tylko w trybie <em>Gęsty tekst</em>) <a id="sec45"></a></h3>
+<p>Ustawia rozmiar liter na standardową linię ostrości — <strong>20/20 (6/6, logMAR 0,0) … 20/400 (6/120, logMAR 1,3)</strong>. Litery są skalowane przez <em>kąt widzenia</em> (litera 20/20 ma 5 minut kątowych), więc rozmiar jest fizycznie poprawny dla Twojej skalibrowanej odległości. Pasek statusu pokazuje wyrenderowany rozmiar litery oraz <strong>zalecaną minimalną odległość</strong>, aby litery nie były zbyt „grube” na ekranie. Zobacz ważne zastrzeżenie w <a href="#sec63">§6.3</a>.</p>
+<h3 id="46-jasno">4.6 Jasność</h3>
+<p>Przyciemnia białe tło (aż do delikatnej szarości), jeśli czysta biel jest niewygodna lub powoduje olśnienie/powidoki. Tylko na ekranie — wydrukowany raport pozostaje biały. Ustawienie jest zapamiętywane.</p>
+<h3 id="47-patrz-na-cele-fiksacji">4.7 Patrz na (cele fiksacji)</h3>
+<p>Zwykle patrzysz na środek. Aby zmapować <strong>dalej w peryferia</strong>, niż obejmuje jedna pozycja, zmień cel <strong>Patrz na</strong> (Góra, Dół, Lewo, Prawo, rogi). Wtedy fiksujesz krzyżyk w nowym położeniu; zaznaczenia nadal są zapisywane jako prawdziwe stopnie od tej fiksacji, a raport łączy wszystkie fiksacje w jedną mapę pola.</p>
+<h3 id="48-przeczniki-nakadek">4.8 Przełączniki nakładek</h3>
+<ul><li><strong>okręgi</strong> — delikatne koła co 5° mimośrodu, z etykietami.</li><li><strong>zegar</strong> — 12 szprych (kierunki godzin) do opisu położenia.</li><li><strong>dołek/plamka</strong> — przerywane okręgi odniesienia (dołek ≈5°, plamka ≈18° średnicy).</li><li><strong>plamka ślepa</strong> — szara kropka kontrolna + spodziewany zarys tarczy nerwu wzrokowego (zob. <a href="#sec5">§5</a>).</li></ul>
+<p>To wyłącznie prowadnice wizualne; nie są drukowane jako wyniki.</p>
+<h3 id="49-dziaania">4.9 Działania</h3>
+<p><strong>Cofnij</strong> (Ctrl/Cmd-Z), <strong>Wyczyść warstwę</strong> (czyści bieżącą warstwę tła + fiksacji), <strong>Zapisz</strong> (w tej przeglądarce), <strong>Eksportuj plik</strong> (pobierz <code>.json</code>), <strong>Test prowadzony</strong> (G), <strong>Odpoczynek</strong> (B), <strong>Drukuj raport</strong>, <strong>Pełny ekran</strong> (F), <strong>Ukryj pasek</strong> (zwiń pasek narzędzi — najedź kursorem na górną krawędź, aby go podejrzeć), <strong>Pomoc</strong>, <strong>Ustawienia</strong> (powrót do ekranu ustawień).</p>
+<hr>
+<h2 id="5-ukad-wsprzdnych">5. Układ współrzędnych <a id="sec5"></a></h2>
+<p>Wszystko mierzone jest <strong>od krzyżyka fiksacji</strong>, w <strong>stopniach kąta widzenia</strong>:</p>
+<ul><li><strong>Mimośród (ekscentryczność)</strong> — odległość od środka w stopniach (okręgi: 5°, 10°, 15°…). <strong>Dołek</strong> (ostre widzenie centralne) to centralne ≈5°; <strong>plamka</strong> ma ≈18° średnicy.</li><li><strong>Pozycja zegarowa</strong> — kierunek jak na tarczy zegara (12 = góra, 3 = prawo, 6 = dół, 9 = lewo). Np. „ciemny pierścień na 6–8°, godzina 7”.</li><li><strong>Nosowy / Skroniowy / Górny / Dolny</strong> — na wydruku oś pozioma jest opisana w stronę nosa (nosowy) i w stronę ucha (skroniowy) <strong>dla danego oka</strong>, a oś pionowa Górny/Dolny. Opisują <strong>pole widzenia</strong> tak, jak je odczuwasz.</li><li><strong>Plamka ślepa</strong> — każdy ma naturalną plamkę ślepą ≈15° po stronie <strong>skroniowej</strong> (w stronę ucha), nieco poniżej środka, gdzie nerw wzrokowy opuszcza oko. EyeMap pokazuje tam szarą kropkę: gdy fiksacja, odległość i oko są prawidłowe, <strong>kropka znika</strong> w Twojej plamce ślepej. To wbudowana kontrola poprawności testu — i pokazuje, jak „czuje się” prawdziwa plamka ślepa (mózg „dopełnia” lukę).</li></ul>
+<hr>
+<h2 id="6-trzy-testy-ta">6. Trzy testy tła <a id="sec6"></a></h2>
+<p>Każde tło bada inny aspekt widzenia. Używaj kolorów objawów i narzędzi, które pasują. <strong>Mapuj każde oko osobno.</strong></p>
+<h3 id="61-biae-pole--byski-i-ciemne-piercienie">6.1 Białe pole — błyski i ciemne pierścienie <a id="sec61"></a></h3>
+<p><strong>Co robisz:</strong> na jednolitym (opcjonalnie przyciemnionym) polu zaznacz wszystko, co nie jest jednorodne: błyski/iskry światła, migotanie oraz ciemne pierścienie, cienie lub „dziury”.</p>
+<p><strong>Co sprawdza:</strong></p>
+<ul><li><strong>Fotopsje</strong> (żółty/pomarańczowy) — postrzegane światło bez obecności światła. Gdzie i jak często.</li><li><strong>Mroczki</strong> (szary = względny/przyciemniony, czarny = bezwzględny/brak widzenia) — ich <strong>położenie, kształt i wielkość</strong> w polu.</li></ul>
+<p><strong>Czego NIE sprawdza:</strong> <em>przyczyny</em> tych objawów; ostrości wzroku; widzenia barw; niczego w oku, którego aktualnie nie badasz. Jednolite pole nie ujawni subtelnych zniekształceń — do tego służy siatka.</p>
+<p><em>Odpowiednik kliniczny:</em> mapowanie mroczków i fotopsji na pustym ekranie stycznym.</p>
+<h3 id="62-siatka-jednostopniowa--znieksztacenia-idea-amslera">6.2 Siatka jednostopniowa — zniekształcenia (idea Amslera) <a id="sec62"></a></h3>
+<p><strong>Co robisz:</strong> fiksuj środek; pole to siatka kwadratów 1° (pogrubione linie centralne krzyżują się w punkcie fiksacji). Nie ruszając okiem, zaznacz, gdzie linie wyglądają na <strong>faliste, wygięte, przerwane, ściągnięte lub brakujące</strong>, używając koloru <strong>Zniekształcenie</strong> (oraz <strong>Ciemny pierścień/Ubytek</strong>, gdy kwadraty znikają).</p>
+<p><strong>Co sprawdza:</strong></p>
+<ul><li><strong>Metamorfopsję</strong> — zniekształcenie prostych linii, klasyczny objaw problemu <strong>plamki</strong> (np. płyn, błona, obrzęk).</li><li><strong>Mroczki centralne</strong> — brakujące lub szare kwadraty w polu centralnym.</li></ul>
+<p><strong>Czego NIE sprawdza:</strong> peryferii (siatka dotyczy pola centralnego, mniej więcej plamki); ostrości; przyczyny zniekształcenia. Zniekształcenie może zmieniać się z wysiłkiem fiksacji — utrzymuj spokojny wzrok na środku.</p>
+<p><em>Odpowiednik kliniczny:</em> <strong>test Amslera</strong> (standardowe kwadraty mają ~1° na odległości testu).</p>
+<h3 id="63-gsty-tekst--rozmycie-i-obszary-nieczytelne">6.3 Gęsty tekst — rozmycie i obszary nieczytelne <a id="sec63"></a></h3>
+<p><strong>Co robisz:</strong> pole wypełnia się gęstymi, losowymi literami w rozmiarze wynikającym z wybranej <strong>Ostrości tekstu</strong>. Fiksując środek, zaznacz, gdzie tekst staje się <strong>rozmyty / nieostry</strong> (kolor Rozmycie) lub <strong>całkowicie nieczytelny / nieobecny</strong> (kolor Ubytek). Wypróbuj różne poziomy ostrości, aby z grubsza ustalić, <em>jak mały</em> tekst dany obszar jeszcze „obsługuje”.</p>
+<p><strong>Co sprawdza:</strong> <em>funkcjonalną</em> rozdzielczość/czytanie w polu — <strong>gdzie</strong> widzenie jest zbyt rozmyte lub nieobecne, by czytać, i z grubsza, jaki rozmiar tekstu tam zawodzi.</p>
+<p><strong>Czego NIE sprawdza — ważne:</strong></p>
+<ul><li>To <strong>nie jest walidowane badanie ostrości wzroku.</strong> Prawdziwe tablice są standaryzowane co do odległości, luminancji, optotypu i kontrastu. Na samodzielnie skalibrowanym monitorze, z domowej odległości, przy pikselizacji ekranu, rozmiary liter są jedynie <strong>przybliżone</strong>. Najdrobniejsze linie (20/20–20/30) z bliska mogą nawet nie renderować się z wystarczającą liczbą pikseli — zalecana odległość na pasku statusu pomaga, ale traktuj liczby jako <em>orientacyjne, nie zmierzone.</em></li><li><strong>Nie</strong> mierzy wady refrakcji (mocy okularów), wrażliwości na kontrast ani szybkości czytania.</li><li>Służy do mapowania, <strong>gdzie</strong> obraz się rozmywa, a <strong>nie</strong> do potwierdzenia wartości ostrości.</li></ul>
+<p><em>Odpowiednik kliniczny:</em> mapa mroczka czytania/rozdzielczości; koncepcyjnie pokrewna tablicom ostrości, ale nie jest ich zamiennikiem.</p>
+<hr>
+<h2 id="7-test-prowadzony-migotanie">7. Test prowadzony (migotanie) <a id="sec7"></a></h2>
+<p>Na sytuacje, gdy malowanie przy utrzymaniu fiksacji jest trudne. Naciśnij <strong>Test prowadzony</strong> (lub <strong>G</strong>).</p>
+<p><strong>Jak działa:</strong> EyeMap przechodzi przez pole <strong>po jednym polu 1° naraz, spiralą od środka na zewnątrz.</strong> Bieżące pole <strong>miga z częstością 2 Hz</strong> (migoczący bodziec ułatwia zauważenie ubytków), gdy patrzysz na <strong>+</strong>. W zależności od tła:</p>
+<ul><li><strong>Białe</strong> — pole miga jasno/ciemno.</li><li><strong>Siatka</strong> — pole pokazuje drobną podsiatkę 5×5 (do subtelnych zniekształceń); reszta siatki jest ukryta.</li><li><strong>Tekst</strong> — pole wypełnia się migoczącym tekstem o wybranej ostrości.</li></ul>
+<p><strong>Sterowanie:</strong> <strong>Spacja</strong> = zaznacz to pole jako nieprawidłowe <em>i</em> przejdź do następnego · <strong>→</strong> = pomiń (widzisz je dobrze) · <strong>←</strong> = wstecz · <strong>Enter</strong> = zakończ (zaznaczone pola staną się ciemnoszarymi kwadratami na mapie) · <strong>Esc</strong> = anuluj.</p>
+<p>Pasek narzędzi auto-ukrywa się podczas testu i wraca po zakończeniu (najedź kursorem na górną krawędź, aby go podejrzeć). Zaznaczone pola (podczas testu jasnoszare) są zapisywane jako kwadraty 1° i pojawiają się w raporcie.</p>
+<p><strong>Co sprawdza:</strong> <strong>obecność ubytku w danym miejscu</strong>, z większą czułością dzięki migotaniu — uporządkowany sposób pokrycia pola bez pomijania punktów.</p>
+<p><strong>Czego NIE sprawdza:</strong> to <strong>nie jest perymetria progowa.</strong> Nie mierzy, <em>o ile</em> spadła czułość (w decybelach), jak perymetr kliniczny; zapisuje „nieprawidłowe tu” tak/nie dla każdego pola, według Twojej oceny.</p>
+<hr>
+<h2 id="8-odpoczynek-w-ciemnoci">8. Odpoczynek w ciemności <a id="sec8"></a></h2>
+<p>Naciśnij <strong>B</strong> (lub przycisk <strong>Odpoczynek</strong>), aby uzyskać całkowicie czarny ekran. Wpatrywanie się w punkt fiksacji powoduje lokalną adaptację do światła i powidoki (zanikanie Troxlera), które mogą ukrywać lub udawać ubytki. Krótki odpoczynek w ciemności pozwala siatkówce się zregenerować, by przy następnym spojrzeniu słabe ubytki znów się uwidoczniły. <strong>Auto-powrót po 30 sekundach</strong>; rusz myszą, kliknij lub naciśnij <strong>B</strong>, aby wrócić wcześniej. Wyświetlany jest przyciemniony licznik, by minimalnie dodawać światła.</p>
+<hr>
+<h2 id="9-odczyt-i-interpretacja-mapy">9. Odczyt i interpretacja mapy <a id="sec9"></a></h2>
+<p>Na ekranie i w wydrukowanym raporcie wyniki są nanoszone w polu <strong>stopni od fiksacji</strong> opisanym w <a href="#sec5">§5</a>.</p>
+<ul><li><strong>Kolor</strong> = rodzaj objawu (zob. legenda / <a href="#sec43">§4.3</a>).</li><li><strong>Przezroczystość</strong> = przypisana intensywność/nasilenie.</li><li><strong>Położenie</strong> = odczytuj jako mimośród (okręgi) + kierunek zegarowy, a na raporcie jako nosowy/skroniowy/górny/dolny.</li><li><strong>Ciemnoszare kwadraty</strong> = pola zaznaczone w teście prowadzonym.</li><li><strong>Przerywane okręgi</strong> = odniesienia dołka (≈5°) i plamki (≈18°); delikatna przerywana elipsa po stronie skroniowej to spodziewana naturalna plamka ślepa — zaznaczenia pokrywające się z nią mogą być po prostu Twoją normalną plamką ślepą.</li></ul>
+<p><strong>Co mapa może sugerować (do rozmowy z lekarzem, nie jako diagnoza):</strong></p>
+<ul><li>Centralne zniekształcenie (siatka) → proces <strong>w plamce</strong>.</li><li>Pierścień lub plama mroczka bezwzględnego → obszar niefunkcjonującej siatkówki.</li><li>Błyski, zwłaszcza nowe → pociąganie szklistkowo-siatkówkowe (może być pilne — zob. <a href="#sec0">§0</a>).</li><li>Symetryczne ubytki w obu oczach w tym samym miejscu pola lub ubytki „respektujące” pionową linię środkową → mogą wskazywać na coś wzdłuż drogi wzrokowej; interpretuje to lekarz.</li></ul>
+<p><strong>Czego z mapy wyciągnąć NIE można:</strong> przyczyny, rozpoznania, rokowania ani tego, że oczy są zdrowe. Samodzielna mapa to punkt wyjścia dla specjalisty, który użyje testów obiektywnych.</p>
+<hr>
+<h2 id="10-drukowanie-i-pokazanie-lekarzowi">10. Drukowanie i pokazanie lekarzowi <a id="sec10"></a></h2>
+<p><strong>Drukuj raport</strong> otwiera osobne, przewijane okno z:</p>
+<ul><li>nagłówkiem (oko, data, imię, odległość, korekcja, oświetlenie, monitor, kalibracja);</li><li>legendą;</li><li>jedną <strong>mapą pola na każde użyte tło</strong>, każda na osobnej stronie wydruku (wykres perymetryczny z okręgami, zegarem, dołkiem/plamką i odniesieniem plamki ślepej);</li><li><strong>zastrzeżeniem o ostrości tekstu</strong> pod mapą tekstową;</li><li>Twoimi <strong>notatkami</strong>;</li><li>zastrzeżeniem.</li></ul>
+<p>Użyj przycisku <strong>Drukuj / Zapisz PDF</strong> w oknie, aby wydrukować lub zapisać PDF. <strong>Wydrukuj jeden raport na oko.</strong> Najbardziej przydatne dla lekarza jest przyniesienie obu oczu, z datą.</p>
+<hr>
+<h2 id="11-zapis-eksport-prywatno">11. Zapis, eksport, prywatność <a id="sec11"></a></h2>
+<ul><li><strong>Zapisz</strong> przechowuje sesję <em>tylko w tej przeglądarce</em> (<code>localStorage</code>). Wyczyszczenie danych przeglądarki ją usuwa — <strong>eksportuj to, co chcesz zachować.</strong></li><li><strong>Eksportuj plik</strong> pobiera <code>.json</code>, który możesz zarchiwizować, przenieść na inne urządzenie lub ponownie zaimportować.</li><li><strong>Importuj plik</strong> wczytuje taki <code>.json</code>.</li><li><strong>Aplikacja, jej autor ani serwer niczego o Tobie nie zbierają ani nie przechowują</strong> — brak analityki, śledzenia, plików cookie i kont, a żadne wpisane ani narysowane informacje nie są przesyłane. <em>(Statyczny host, taki jak GitHub Pages, może prowadzić zwykłe dzienniki dostępu serwera WWW, jak każda strona, ale sam EyeMap nie wysyła mu żadnych danych o Tobie i działa w całości w Twojej przeglądarce.)</em></li><li><strong>EyeMap nie wykonuje żadnych połączeń sieciowych</strong> poza wczytaniem własnych plików. Nic nie jest wysyłane; Twoje dane nie opuszczają urządzenia, chyba że <em>Ty</em> udostępnisz wyeksportowany plik lub wydruk. Między wizytami zapamiętywany jest tylko język i ustawienie jasności; zastrzeżenie <strong>nie</strong> jest zapamiętywane i pojawia się przy każdym uruchomieniu.</li></ul>
+<hr>
+<h2 id="12-dokadno-i-ograniczenia">12. Dokładność i ograniczenia <a id="sec12"></a></h2>
+<ul><li><strong>Subiektywne i zależne od uwagi.</strong> Dryf fiksacji, zmęczenie, efekt uczenia i „dopełnianie” przez mózg wpływają na wyniki. Powtarzaj w różne dni.</li><li><strong>Zależne od kalibracji.</strong> Błędna kalibracja → błędne kąty i rozmiary liter. Powtórz ją po każdej zmianie powiększenia/skalowania.</li><li><strong>Geometria płaskiego ekranu (stycznego).</strong> Kąty liczone jako <code>atan(odległość_na_ekranie / odległość_patrzenia)</code>. To dokładne w polu centralnym. Na monitorach <strong>zakrzywionych</strong> kąty poziome powyżej ~25° są przybliżone — do peryferii użyj celów fiksacji (każdy jest dokładny wokół swojego środka).</li><li><strong>Ostrość jest przybliżona</strong> (zob. <a href="#sec63">§6.3</a>).</li><li><strong>EyeMap NIE mierzy:</strong> wady refrakcji, ciśnienia wewnątrzgałkowego, formalnego widzenia barw, progów wrażliwości na kontrast, struktury siatkówki (OCT), funkcji elektrycznej (ERG) ani prawdziwych progów czułości perymetrii.</li><li><strong>Jedno oko naraz, samoocena jednooczna.</strong> Nie ocenia widzenia obuocznego ani ustawienia oczu.</li></ul>
+<hr>
+<h2 id="13-skrty-klawiszowe">13. Skróty klawiszowe <a id="sec13"></a></h2>
+<table><thead><tr><th>Klawisz</th><th>Działanie</th></tr></thead><tbody><tr><td><strong>G</strong></td><td>Rozpocznij test prowadzony</td></tr><tr><td><strong>B</strong></td><td>Odpoczynek w ciemności (czarny ekran)</td></tr><tr><td><strong>F</strong></td><td>Przełącz pełny ekran</td></tr><tr><td><strong>Ctrl/Cmd + Z</strong></td><td>Cofnij ostatnie zaznaczenie</td></tr><tr><td><strong>W teście prowadzonym:</strong></td><td></td></tr><tr><td><strong>→</strong></td><td>Pomiń do następnego pola</td></tr><tr><td><strong>←</strong></td><td>Poprzednie pole</td></tr><tr><td><strong>Spacja</strong></td><td>Zaznacz bieżące pole + przejdź dalej</td></tr><tr><td><strong>Enter</strong></td><td>Zakończ test prowadzony</td></tr><tr><td><strong>Esc</strong></td><td>Anuluj test prowadzony (lub zamknij okienko / wyjdź z odpoczynku)</td></tr></tbody></table>
+<hr>
+<h2 id="14-rozwizywanie-problemw">14. Rozwiązywanie problemów <a id="sec14"></a></h2>
+<ul><li><strong>Kropka plamki ślepej nie znika.</strong> Sprawdź, czy zasłonięto właściwe oko, czy jesteś na ustawionej odległości, czy wzrok jest naprawdę na <strong>+</strong> i czy oko zgadza się z selektorem. Przełącz „plamka ślepa” wył./wł.</li><li><strong>Litery wyglądają jak rozmyte plamy / wszystkie drobne linie ostrości wyglądają tak samo.</strong> Ekran nie potrafi ich tak małych wyrenderować na tej odległości — odsuń się (zgodnie z podpowiedzią na pasku statusu) lub wybierz większą linię.</li><li><strong>Okno raportu się nie otworzyło.</strong> Zezwól na wyskakujące okna dla tej strony i naciśnij <strong>Drukuj raport</strong> ponownie.</li><li><strong>Zniknęły moje zapisane mapy.</strong> Są w pamięci tej przeglądarki; wyczyszczenie danych lub inna przeglądarka/profil/urządzenie je traci. Użyj <strong>Eksportuj</strong>, by zachować kopie.</li><li><strong>Kąty wydają się błędne.</strong> Skalibruj ponownie; upewnij się, że powiększenie przeglądarki wróciło do wartości, przy której kalibrowałeś.</li></ul>
+<hr>
+<h2 id="15-sowniczek">15. Słowniczek <a id="sec15"></a></h2>
+<ul><li><strong>Pole widzenia</strong> — wszystko, co widzisz patrząc na wprost.</li><li><strong>Fiksacja</strong> — utrzymanie wzroku na jednym punkcie (<strong>+</strong>).</li><li><strong>Mimośród (ekscentryczność)</strong> — jak daleko od środka, w stopniach.</li><li><strong>Dołek / plamka</strong> — centralna siatkówka odpowiadająca za widzenie ostre (dołek ≈5°) i centralne (plamka ≈18°).</li><li><strong>Mroczek</strong> — obszar obniżonego (względny) lub braku (bezwzględny) widzenia.</li><li><strong>Fotopsja</strong> — postrzegany błysk/iskra światła bez rzeczywistego światła.</li><li><strong>Metamorfopsja</strong> — zniekształcenie, przez które proste linie wyglądają na faliste/wygięte.</li><li><strong>Plamka ślepa</strong> — naturalny obszar bez widzenia, gdzie wychodzi nerw wzrokowy (~15° skroniowo).</li><li><strong>OD / OS</strong> — oko prawe / oko lewe (łac. <em>oculus dexter / sinister</em>).</li><li><strong>Kąt widzenia / stopień</strong> — kąt, jaki obiekt tworzy w oku; niezależna od odległości jednostka używana w całej aplikacji.</li><li><strong>Snellen / logMAR</strong> — zapisy ostrości wzroku (20/20 = 6/6 = logMAR 0,0).</li><li><strong>Ekran styczny / kampimetria</strong> — badanie pola centralnego na płaskim ekranie przy fiksacji.</li><li><strong>Perymetria, OCT, ERG</strong> — badania kliniczne (czułość pola; struktura siatkówki; czynność elektryczna siatkówki), których EyeMap <strong>nie</strong> zastępuje.</li></ul>
+<hr>
+<p><em>EyeMap jest oprogramowaniem otwartym, udostępnianym jako pomoc do samodzielnego użytku. W razie wątpliwości dotyczących wzroku zgłoś się do okulisty.</em></p>
+</main>
+</body>
+</html>
